@@ -496,6 +496,12 @@ services:
   db:
     image: supabase/postgres:15.8.1.085
     restart: unless-stopped
+    # Acceso directo para migraciones — Supavisor (el pooler multi-tenant,
+    # ports más arriba) rechazaba el tenant "avenor-social" por una razón que
+    # no llegamos a diagnosticar; conectar directo a Postgres es más simple
+    # y confiable para correr DDL desde fuera del host.
+    ports:
+      - "5433:5432"
     volumes:
       - ./volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:Z
       # Must be superuser to create event trigger
