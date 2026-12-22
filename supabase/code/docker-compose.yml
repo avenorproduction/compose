@@ -77,6 +77,15 @@ services:
   kong:
     image: kong/kong:3.9.1
     restart: unless-stopped
+    # Agregado para Avenor Social: el compose oficial no declara ports/expose
+    # en ningún servicio (confirmado — ni un solo "ports:" activo en todo el
+    # archivo), así que el reverse proxy de EasyPanel no tiene de dónde
+    # inferir qué contenedor sirve el puerto 8000 y el campo "service" del
+    # dominio queda vacío (502 "service not reachable" aunque Kong arranque
+    # sano). Publicar el puerto acá es lo mínimo que hace falta para que
+    # EasyPanel pueda resolver el destino del dominio.
+    ports:
+      - "8000:8000"
     networks:
       default:
         aliases:
