@@ -511,7 +511,11 @@ services:
       # Initialize the database settings with JWT_SECRET and JWT_EXP
       - ./volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:Z
       # PGDATA directory is persisted between restarts
-      - ./volumes/db/data:/var/lib/postgresql/data:Z
+      # Ruta nueva (data2, no "data") para forzar un initdb realmente limpio —
+      # destroyComposeService borra los contenedores pero no este bind mount
+      # en disco, así que "data" quedó con la contraseña de un deploy previo
+      # que nunca coincidió con el env actual.
+      - ./volumes/db/data2:/var/lib/postgresql/data:Z
       # Changes required for internal supabase data such as _analytics
       - ./volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:Z
       # Changes required for Analytics support
